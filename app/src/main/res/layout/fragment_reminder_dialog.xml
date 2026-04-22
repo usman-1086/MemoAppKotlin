@@ -1,0 +1,54 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Set Reminder"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="20dp"/>
+
+    <TimePicker
+        android:id="@+id/timePicker"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:timePickerMode="spinner" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Repeat on days:"
+        android:layout_marginTop="16dp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="10dp">
+
+        <ToggleButton android:id="@+id/tgMon" android:layout_width="40dp" android:layout_height="40dp" android:textOff="Mon" android:textOn="Mon" android:background="@drawable/day_selector" android:layout_margin="4dp" android:textColor="@color/black"/>
+        <ToggleButton android:id="@+id/tgTue" android:layout_width="40dp" android:layout_height="40dp" android:textOff="Tue" android:textOn="Tue" android:background="@drawable/day_selector" android:layout_margin="4dp" android:textColor="@color/black"/>
+        <ToggleButton android:id="@+id/tgWed" android:layout_width="40dp" android:layout_height="40dp" android:textOff="Wed" android:textOn="Wed" android:background="@drawable/day_selector" android:layout_margin="4dp" android:textColor="@color/black"/>
+        <ToggleButton android:id="@+id/tgThu" android:layout_width="40dp" android:layout_height="40dp" android:textOff="Thu" android:textOn="Thu" android:background="@drawable/day_selector" android:layout_margin="4dp" android:textColor="@color/black"/>
+        <ToggleButton android:id="@+id/tgFri" android:layout_width="40dp" android:layout_height="40dp" android:textOff="Fri" android:textOn="Fri" android:background="@drawable/day_selector" android:layout_margin="4dp" android:textColor="@color/black"/>
+        <ToggleButton android:id="@+id/tgSat" android:layout_width="40dp" android:layout_height="40dp" android:textOff="Sat" android:textOn="Sat" android:background="@drawable/day_selector" android:layout_margin="4dp" android:textColor="@color/black"/>
+        <ToggleButton android:id="@+id/tgSun" android:layout_width="40dp" android:layout_height="40dp" android:textOff="Sun" android:textOn="Sun" android:background="@drawable/day_selector" android:layout_margin="4dp" android:textColor="@color/black"/>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnDone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SET REMINDER"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="#CE93D8"
+        android:textColor="#FFFFFF"/>
+
+</LinearLayout>
