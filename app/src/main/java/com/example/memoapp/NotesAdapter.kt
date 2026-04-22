@@ -19,7 +19,7 @@ class NotesAdapter(
 
     class NoteViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvTitle: TextView = view.findViewById(R.id.tvNoteTitle)
-        val cardView: androidx.cardview.widget.CardView = view.findViewById(R.id.noteCard) // card ki ID item_note.xml mein add karein
+        val cardView: androidx.cardview.widget.CardView = view.findViewById(R.id.noteCard)
     }
 
 

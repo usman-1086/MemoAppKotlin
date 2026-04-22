@@ -1,32 +1,40 @@
 package com.example.memoapp
 
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.asLiveData
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 
-class NoteViewModel : ViewModel() {
+class NoteViewModel(application: Application) : AndroidViewModel(application) {
 
-    private  val notesList = mutableListOf<Note>()
+    private val repository: NoteRepository
+    val allNotes: LiveData<List<Note>>
 
-    val allNotes = MutableLiveData <List<Note>>()
+    init {
+        val dao = NoteDatabase.getDatabase(application).getNoteDao()
+        repository = NoteRepository(dao)
 
-    fun addNote (note: Note) {
-        notesList.add(note)
-        allNotes.value = notesList
+        allNotes = repository.allNotes.asLiveData()
     }
 
-    fun deleteNote (note: Note){
-        notesList.remove(note)
-        allNotes.value = notesList
+    fun addNote(note: Note) = viewModelScope.launch {
+        repository.insert(note)
     }
 
+    fun updateNote(note: Note) = viewModelScope.launch {
+        repository.update(note)
+    }
 
-    fun updateNote(updatedNote: Note) {
-        val index = notesList.indexOfFirst { it.id == updatedNote.id }
-        if (index != -1) {
-            notesList[index] = updatedNote
-            allNotes.value = notesList
+    fun deleteNote(note: Note) = viewModelScope.launch {
+        repository.delete(note)
+    }
+
+    fun getNoteById(id: Int, callback: (Note?) -> Unit) {
+        viewModelScope.launch {
+            val note = repository.getNoteById(id)
+            callback(note)
         }
     }
-
-
 }

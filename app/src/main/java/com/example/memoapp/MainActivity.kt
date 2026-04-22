@@ -1,6 +1,8 @@
 package com.example.memoapp
 
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
@@ -23,26 +25,19 @@ class MainActivity : AppCompatActivity() {
 
     private val addNoteLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) {
-            val data = result.data
-            val id = data?.getIntExtra("note_id", -1) ?: -1
-            val title = data?.getStringExtra("note_title") ?: ""
-            val content = data?.getStringExtra("note_content") ?: ""
-
-            if (title.isNotEmpty() || content.isNotEmpty()) {
-                val note = Note(id, title, content)
-                val existingNote = viewModel.allNotes.value?.find { it.id == id }
-                if (existingNote != null) {
-                    viewModel.updateNote(note)
-                } else {
-                    viewModel.addNote(note)
-                }
-            }
+            Toast.makeText(this, "Note saved!", Toast.LENGTH_SHORT).show()
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 101)
+            }
+        }
 
         ivEmptyState = findViewById(R.id.ivEmptyState)
         recyclerView = findViewById(R.id.recyclerViewNotes)
@@ -130,4 +125,6 @@ class MainActivity : AppCompatActivity() {
         ivEmptyState.visibility = View.GONE
         recyclerView.visibility = View.VISIBLE
     }
+
+
 }

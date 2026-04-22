@@ -2,30 +2,53 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="50dp"
+    >
 
+    <Button
+        android:id="@+id/btnSetReminder"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="#CE93D8"
+        android:text="Set Reminder"
+        android:textColor="#000000"
+        app:icon="@android:drawable/ic_lock_idle_alarm"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/btnSaveNoteManual"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Save"
+        app:layout_constraintBottom_toBottomOf="@+id/btnSetReminder"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginTop="35dp"
-        />
+        app:layout_constraintTop_toTopOf="@+id/btnSetReminder" />
+
+    <TextView
+        android:id="@+id/tvReminderTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="No reminder set"
+        android:textColor="#BBBBBB"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="@+id/btnSetReminder"
+        app:layout_constraintTop_toBottomOf="@+id/btnSetReminder" />
 
     <EditText
         android:id="@+id/etNoteTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="16dp"
         android:background="@null"
         android:hint="Title"
         android:textSize="32sp"
         android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@+id/btnSaveNoteManual"
-        />
+        app:layout_constraintTop_toBottomOf="@+id/tvReminderTime" />
 
     <EditText
         android:id="@+id/etNoteContent"
